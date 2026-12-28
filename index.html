@@ -3,64 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="A daily crash course in cryptography, key management and cloud basics, told as 20 short stories.">
+<meta name="description" content="Cryptography, key management and cloud basics in 20 short lessons, with deeper pages, commands to try and interview practice.">
 <meta name="apple-mobile-web-app-title" content="Crypto stamps">
 <title>Crypto in twenty stamps</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;800&display=swap" rel="stylesheet">
 <style>
 body{margin:0}[hidden]{display:none!important}
 
-:root{color-scheme:light dark;--bg:light-dark(#fff,#14162e);--ink:light-dark(#1b1d3a,#f1f1fa);--soft:light-dark(#575a78,#b4b7d6);--line:light-dark(#d5d7e6,#3a3e68);--field:light-dark(#fff,#1d2042);--hero:light-dark(#ffc933,#2b317a);--blue:light-dark(#2b3fbf,#a9b6ff);--red:light-dark(#c42d17,#ff9a86);--ok:light-dark(#00695e,#6fdccb);--tint:light-dark(#eef0ff,#20244d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14162e);--ink:light-dark(#1b1d3a,#f1f1fa);--soft:light-dark(#575a78,#b9bcda);--line:light-dark(#d5d7e6,#3a3e68);--field:light-dark(#fff,#1d2042);--hero:light-dark(#ffc933,#2b317a);--blue:light-dark(#2b3fbf,#a9b6ff);--red:light-dark(#c42d17,#ff9a86);--ok:light-dark(#00695e,#6fdccb);--tint:light-dark(#f1f2fc,#20244d);--dark:light-dark(#1b1d3a,#fff);--ondark:light-dark(#fff,#1b1d3a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
-h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px);font-weight:800}h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}h3{font-size:21px;font-weight:600}
-p{margin:0 0 14px;max-width:66ch}a{color:var(--blue)}
-.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.g>*{max-width:1200px;margin-inline:auto}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
-nav div{display:flex;overflow-x:auto;gap:4px}
-nav a{flex:none;padding:12px;min-height:48px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
-nav a[aria-current]{border-color:var(--red);color:var(--red)}
-button,.btn{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
-.main{background:light-dark(#1b1d3a,#fff);color:light-dark(#fff,#1b1d3a);border-color:transparent}
-button[aria-pressed=true]{background:light-dark(#1b1d3a,#fff);color:light-dark(#fff,#1b1d3a)}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}h2{font-size:clamp(25px,3vw,32px);font-weight:800}h3{font-size:20px;font-weight:600;line-height:1.25}
+p{margin:0 0 14px;max-width:68ch}a{color:var(--blue)}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}.g>*{max-width:1160px;margin-inline:auto}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top div{display:flex;gap:clamp(0px,2vw,18px)}
+nav.top a{padding:13px clamp(7px,1.4vw,12px);color:var(--ink);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;font-size:16px}
+nav.top a:first-child{margin-left:-7px}nav.top a[aria-current]{border-color:var(--red);color:var(--red)}
+button,.btn{font:600 16px/1.4 Figtree,system-ui,sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.main{background:var(--dark);color:var(--ondark);border-color:transparent}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 input,textarea,select{font:16px/1.5 Figtree,system-ui,sans-serif;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
 textarea{min-height:110px;resize:vertical;display:block}label{font-weight:600;display:block;margin-bottom:6px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:12px}
-.small{font-size:15px;color:var(--soft)}
-.hero{background:var(--hero);padding-block:clamp(24px,4vw,48px)}
-.hero>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p{margin-top:14px}.hero .small{color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:14px}.small{font-size:15px;color:var(--soft)}
+.sec{padding-block:clamp(28px,4vw,52px)}
+.hero{background:var(--hero);padding-block:clamp(26px,4vw,48px)}
+.hero>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}.hero p{margin-top:14px}
+.bar{height:10px;background:#0003;border-radius:5px;overflow:hidden;margin-top:18px}.bar i{display:block;height:100%;background:var(--dark)}
 .sheet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.stamp{padding:7px;border:0;border-radius:0;display:block;min-height:0;position:relative;aspect-ratio:1/1.12;background:radial-gradient(circle at 0 0,var(--hero) 3px,#0000 3.5px),radial-gradient(circle at 100% 0,var(--hero) 3px,#0000 3.5px),radial-gradient(circle at 0 100%,var(--hero) 3px,#0000 3.5px),radial-gradient(circle at 100% 100%,var(--hero) 3px,#0000 3.5px),#fff;background-size:10px 10px;background-repeat:round}
-.stamp>span{display:flex;flex-direction:column;justify-content:space-between;height:100%;background:var(--c);color:#fff;padding:5px 6px;position:relative;overflow:hidden;text-align:left}
-.stamp b{font:800 clamp(20px,2.6vw,32px)/1 Gabarito,sans-serif}.stamp i{font-style:normal;font-size:13px;line-height:1.1;position:relative}
-.stamp svg.pic{position:absolute;right:-14%;top:10%;width:76%;opacity:.38;fill:#fff}
-.stamp svg.pm{position:absolute;inset:4% -6% auto auto;width:78%;fill:none;stroke:#fff;stroke-width:3;transform:rotate(-14deg)}
-.stamp[aria-current]{outline:4px solid var(--ink);outline-offset:0;z-index:1}
-.sec{padding-block:clamp(28px,4vw,56px)}
-.lesson{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:start}
-.lesson h3{margin:32px 0 10px}.story{font-size:18px}
-.terms{background:var(--tint);padding:20px 22px;margin-top:24px}.terms p{margin:0 0 10px}.terms p:last-child{margin:0}
-fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:600;padding:0;margin-bottom:8px}
-.opt{display:block;width:100%;text-align:left;font-weight:400;margin-bottom:8px}
-.opt.y{border:2px solid var(--ok);font-weight:600}.opt.n{border:2px solid var(--red)}
-.fb{white-space:pre-wrap;background:var(--tint);padding:16px 18px;margin-top:12px}
-.item{border-top:1px solid var(--line);padding-block:22px}.item h3{margin-bottom:6px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.timer{font:800 24px Gabarito,sans-serif;font-variant-numeric:tabular-nums;min-width:3.2ch}
+.stamp{padding:6px;display:block;color:#fff;text-decoration:none;aspect-ratio:1/1.08;background:radial-gradient(circle at 0 0,var(--hero) 3px,#0000 3.5px),radial-gradient(circle at 100% 0,var(--hero) 3px,#0000 3.5px),radial-gradient(circle at 0 100%,var(--hero) 3px,#0000 3.5px),radial-gradient(circle at 100% 100%,var(--hero) 3px,#0000 3.5px),#fff;background-size:10px 10px;background-repeat:round}
+.stamp>span{display:flex;flex-direction:column;justify-content:space-between;height:100%;background:var(--c);padding:5px;position:relative;overflow:hidden}
+.stamp b{font:800 clamp(20px,2.4vw,30px)/1 Gabarito,sans-serif}.stamp i{font-style:normal;font-size:13px;line-height:1.1;position:relative;letter-spacing:-.02em}
+.stamp svg{position:absolute;right:-14%;top:10%;width:74%}.pic{opacity:.36;fill:#fff}.stamp svg.pm{right:-4%;top:4%;opacity:1;fill:none;stroke:#fff;stroke-width:3;transform:rotate(-14deg)}
+.stage{padding-top:34px}.stage>p{color:var(--soft);margin:6px 0 14px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.les{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.les:hover h3{text-decoration:underline}.les>b{background:var(--c);color:#fff;height:44px;display:grid;place-items:center;border-radius:8px;font:800 20px Gabarito,sans-serif}.les p{margin:2px 0 0;font-size:15px;color:var(--soft);line-height:1.4}.les em{font-style:normal;font-weight:600;font-size:15px;color:var(--ok)}
+.head{background:var(--c);color:#fff;padding-block:22px 0;position:relative;overflow:hidden}.head>*{position:relative}.head a{color:#fff}
+.head .pic{position:absolute;right:3vw;top:-12px;width:min(300px,46vw);opacity:.2}.head h1{margin:12px auto 8px}.head p{margin-bottom:22px}
+.tabs{display:flex;gap:6px}.tabs a{padding:12px clamp(10px,2vw,20px);border-radius:8px 8px 0 0;text-decoration:none;font-weight:600;background:#0003;line-height:1.25}.tabs a small{display:block;font-weight:400;font-size:13px}.tabs a[aria-current]{background:var(--bg);color:var(--ink)}
+.page{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:clamp(32px,6vw,80px);align-items:start}
+.page article>h2{margin:38px 0 12px}.page article>h2:first-child{margin-top:0}.page article>h3{margin:24px 0 6px}.story p{font-size:18px}
+aside h3{margin-bottom:8px}aside a{display:block;padding:9px 0;color:var(--ink);border-top:1px solid var(--line);text-decoration:none}aside a[aria-current]{font-weight:600;color:var(--red)}
+.terms{background:var(--tint);padding:20px 22px;margin-top:22px;border-radius:8px}.terms p{margin:0 0 10px}.terms p:last-child{margin:0}
+fieldset{border:0;padding:0;margin:0 0 24px}legend{font-weight:600;padding:0;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;font-weight:400;margin-bottom:8px}.opt.y{border:2px solid var(--ok);font-weight:600}.opt.n{border:2px solid var(--red)}
+.code{background:#14162e;color:#eef0ff;border-radius:8px;border:1px solid var(--line);margin:12px 0}.code pre{margin:0;padding:16px;overflow-x:auto;font:14px/1.7 ui-monospace,Menlo,monospace}.code button{margin:10px 0 0 10px;background:#2b317a;color:#fff;border-color:#4a51a8}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;padding:13px 0;font-weight:600}details>div{padding:4px 0 18px}
+.res{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}.res span{font-size:14px;font-weight:600;color:var(--soft)}
+.fb{white-space:pre-wrap;background:var(--tint);padding:16px 18px;margin-top:12px;border-radius:8px}
+.item{border-top:1px solid var(--line);padding-block:22px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.timer{font:800 22px Gabarito,sans-serif;font-variant-numeric:tabular-nums}.timer:empty{display:none}
 .job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr) minmax(0,4fr) auto;gap:12px;align-items:end}
-@media(max-width:860px){.hero>div,.lesson{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.sheet{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.stamp{padding:5px}.stamp>span{padding:4px}.stamp i{font-size:13px;letter-spacing:-.02em}}
+@media(max-width:900px){.hero>div,.page{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:repeat(2,minmax(0,1fr))}aside{border-top:1px solid var(--line);padding-top:24px}}
+@media(max-width:700px){.list,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.sheet{grid-template-columns:repeat(4,minmax(0,1fr))}.res{grid-template-columns:minmax(0,1fr);gap:0}nav.top a{font-size:15px}.tabs a{flex:1;font-size:15px}.stamp>span{padding:4px 3px 4px 4px}}
 </style>
 </head>
 <body>
-<nav class="g" aria-label="Sections"><div><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#stories">My stories</a><a href="#jobs">Job search</a></div></nav>
+<nav class="top g" aria-label="Sections"><div><a href="#learn">Learn</a><a href="#library">Library</a><a href="#practice">Interview</a><a href="#stories">Stories</a><a href="#jobs">Jobs</a></div></nav>
 <main id="view"><p class="g sec">Opening your course…</p></main>
 <p class="g small" id="status" role="status"></p>
 <script>
@@ -108,6 +112,108 @@ const Q=[
 ['System design','Your KMS is down. What happens to the apps?','Cached data keys for a short time, several zones, trade-off with safety.'],
 ['System design','Design a service that issues short-lived certificates.','Identity check, CA key protection, renewal, what happens on failure.'],
 ['System design','Design a URL shortener.','Requirements, size estimate, API, data, cache, bottlenecks.']];
+/* d: deeper sections, t: try it [intro, commands, what to notice], m: easy to mix up, f: follow-up questions with answers, r: resources [type, label, url] */
+const D=[
+{d:[['How the pair is linked','In RSA, you pick two huge prime numbers and multiply them. The result goes in the public key. The private key depends on knowing the two primes. Multiplying is easy, but working back from the result is not practical for today’s computers.'],['RSA is not the only kind','Elliptic curve keys do the same job with far smaller numbers. A 256-bit elliptic curve key is about as strong as a 3,072-bit RSA key, so it is common in phones and websites.'],['Where keys live in real life','A private key may be a file, a value in memory, or something held inside special hardware. Most leaks come from careless copies: in a code repository, a log, a chat or an old laptop.']],
+t:['Make your own key pair. The private file is bigger because it holds everything.','openssl genrsa -out private.pem 2048\nopenssl rsa -in private.pem -pubout -out public.pem\ncat public.pem','You can create the public key from the private one, never the other way round.'],
+m:[['Public key and address','A public key does not say who owns it. That needs a certificate, in lesson 5.'],['Longer means stronger','Only within the same method. A 256-bit curve key is not weaker than a 2,048-bit RSA key.']],
+f:[['Why not use one shared key for everything?','Everyone who can check could also forge, and you would need a safe way to share it with each person.'],['What do you do if a private key is pushed to Git?','Treat it as leaked. Replace it and stop trusting the old one. Deleting the commit is not enough.']],
+r:[['r','Asymmetric ciphers, Practical Cryptography book','https://cryptobook.nakov.com/asymmetric-key-ciphers'],['e','Cryptography course, Khan Academy','https://www.khanacademy.org/computing/computer-science/cryptography'],['h','Cryptography puzzles, CryptoHack','https://cryptohack.org/']]},
+{d:[['Hash first, then sign','Signing a huge file directly would be slow. So the file is hashed to a short fingerprint, and the signature is made from that. This is why lesson 3 matters so much here.'],['Where you already use signatures','App and system updates, website certificates, signed Git commits and many login tokens. In each case someone needs to know the content is genuine.'],['Signature or MAC?','A MAC also proves a message was not changed, but both sides share one secret key. So either side could have made it. With a signature, only the private key holder could.']],
+t:['Sign a letter, check it, then change the amount. Run the lesson 1 commands first, in the same folder.','echo "Pay Ravi 10000" > letter.txt\nopenssl dgst -sha256 -sign private.pem -out letter.sig letter.txt\nopenssl dgst -sha256 -verify public.pem -signature letter.sig letter.txt\necho "Pay Ravi 90000" > letter.txt\nopenssl dgst -sha256 -verify public.pem -signature letter.sig letter.txt','First “Verified OK”, then “Verification Failure”. You just caught the thief.'],
+m:[['“Signing is encrypting with the private key”','You will hear this often. It is misleading: signing hides nothing, and ML-DSA does not work that way at all.'],['Valid and safe','A valid signature says who signed it. The content could still be old, wrong or harmful.']],
+f:[['How do you stop a replay?','Include a unique number or a time in the signed content, and have the receiver refuse repeats or old messages.'],['Which is slower in RSA, signing or verifying?','Signing. Verifying is quick, which suits one signer with many checkers.']],
+r:[['r','Digital signatures, Practical Cryptography book','https://cryptobook.nakov.com/digital-signatures'],['h','Signed commits, GitHub docs','https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification']]},
+{d:[['Three promises of a good hash','You cannot work back to the input. You cannot find a second input with the same hash as a given one. And you cannot find any two inputs that share a hash, which is called a collision.'],['Old hashes break','MD5 and SHA-1 are no longer safe for signatures, because people have made collisions. In 2017 researchers showed two different PDF files with the same SHA-1 hash. SHA-256 is the usual choice today.'],['Passwords need a slow hash','SHA-256 is fast, which helps someone guessing billions of passwords. Use a slow method made for passwords, such as Argon2 or bcrypt, with a random salt for each user.']],
+t:['Hash two words that differ by one letter.','printf \'hello\' | shasum -a 256\nprintf \'hellp\' | shasum -a 256','The results look unrelated. That is the whole point.'],
+m:[['Hashing and encryption','Encryption can be undone with a key. A hash cannot be undone, and uses no key.'],['Base64 and hashing','Base64 is only another way to write data. Anyone can turn it back.']],
+f:[['What is a salt for?','It makes two users with the same password have different hashes, and makes ready-made guess lists useless.'],['Does a hash alone prove a file is genuine?','No. A thief can change the file and publish a new hash. You need a signature or a trusted place for the hash.']],
+r:[['r','Hash functions, Practical Cryptography book','https://cryptobook.nakov.com/cryptographic-hash-functions'],['e','The broken SHA-1 demo, SHAttered','https://shattered.io/'],['r','Storing passwords, OWASP','https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html']]},
+{d:[['AES and its modes','AES works on small blocks, and a mode decides how to handle longer data. AES-GCM is a common choice, because it hides the data and also detects changes.'],['The nonce rule','GCM needs a number used only once with each key, called a nonce. Reusing it can expose data and allow forgery. It does not need to be secret, only never repeated.'],['At rest, in transit','At rest means stored on a disk or in a database. In transit means moving across a network. Interviewers expect you to cover both, and to say who holds the keys.']],
+t:['Lock and unlock a note with a password.','echo "my secret" > note.txt\nopenssl enc -aes-256-cbc -pbkdf2 -salt -pass pass:demo -in note.txt -out note.enc\nopenssl enc -d -aes-256-cbc -pbkdf2 -pass pass:demo -in note.enc','Try a wrong password and it fails. This is for learning only: real systems should not put passwords in commands.'],
+m:[['Encoding and encryption','Base64 needs no key, so it protects nothing.'],['Hidden and unchanged','Some modes hide data but do not notice changes. Use one that does both, such as AES-GCM.']],
+f:[['Why not use RSA to encrypt a file?','It is slow and can only take a small input. So RSA is used for a small AES key, and AES for the file.'],['The disk is encrypted. Is the data safe from a hacked app?','No. The app reads it normally. Disk encryption mainly helps if the disk itself is taken.']],
+r:[['r','Symmetric ciphers, Practical Cryptography book','https://cryptobook.nakov.com/symmetric-key-ciphers'],['r','Storing data safely, OWASP','https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html'],['e','A primer on elliptic curves, Cloudflare','https://blog.cloudflare.com/a-relatively-easy-to-understand-primer-on-elliptic-curve-cryptography/']]},
+{d:[['What is inside','The usual format is X.509. It lists the names it covers, the public key, the start and end dates, what the key may be used for, who issued it and the issuer’s signature.'],['How you get one','You make a key pair and send a certificate signing request, or CSR. It holds your public key and name. The CA checks you control the name, signs, and sends the certificate back. Your private key never leaves you.'],['Lifetimes are getting shorter','Public website certificates are limited to 200 days from March 2026, then 100 days from March 2027 and 47 days from March 2029. So renewal has to be automatic.']],
+t:['Read a real certificate.','echo | openssl s_client -connect github.com:443 -servername github.com 2>/dev/null | openssl x509 -noout -subject -issuer -dates','Find the name, who signed it, and the last valid day.'],
+m:[['Certificate and private key','The certificate is public. The private key is a separate file, and that is the one to protect.'],['A padlock and an honest site','A certificate shows you reached that name. The site itself can still be a scam.']],
+f:[['A certificate expired and the service is down. What now?','Renew and deploy it to recover. Then add automatic renewal and an alert well before expiry.'],['Is a wildcard certificate a good idea?','It is convenient, but one leaked key then affects every name it covers.']],
+r:[['e','What is a certificate? Cloudflare','https://www.cloudflare.com/learning/ssl/what-is-an-ssl-certificate/'],['r','Everything about certificates and PKI, Smallstep','https://smallstep.com/blog/everything-pki/'],['h','Broken certificates to click on, badssl.com','https://badssl.com/']]},
+{d:[['How a CA checks you','For most websites, the CA asks you to prove control of the name, for example by placing a value on the site or in DNS. Let’s Encrypt does this automatically, with a protocol called ACME.'],['Public and private CAs','A public CA is trusted by browsers. A private CA is run by a company for its own services, and only its own machines are set to trust it. Internal services often use a private one.'],['When something goes wrong','A CA can revoke a certificate before it expires, using published lists or live checks. Clients do not always check, so short lifetimes help. Public logs, called Certificate Transparency, make wrongly issued certificates visible.']],
+t:null,
+m:[['CA and KMS','A CA says whose key it is. A KMS looks after keys. A CA may use a KMS or HSM for its own key.'],['Self-signed means unsafe','Every root certificate is self-signed. It is fine if you decided to trust it. It is a problem when a stranger sends it.']],
+f:[['Why would a company run a private CA?','To give many internal services certificates quickly, with names and rules a public CA would not allow.'],['What happens if a root CA key leaks?','Everyone must remove that root from their trust lists, and everything under it must be issued again.']],
+r:[['e','How Let’s Encrypt works','https://letsencrypt.org/how-it-works/'],['r','Certificate Transparency','https://certificate.transparency.dev/'],['r','AWS Private CA guide','https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html']]},
+{d:[['What the client checks','Is each certificate signed by the next one? Is today inside the dates? Does the name match? Is each one allowed to sign others? Does it end at a trusted root? One “no” and the connection is refused.'],['Who sends what','The server sends the leaf and the intermediates. It does not need to send the root, because the client must already have it.'],['Changing a root takes years','Old phones and devices may never get new roots. So CAs often have a new root signed by an old one as well, which is called cross-signing.']],
+t:['See the chain sent by a real site.','echo | openssl s_client -connect github.com:443 -servername github.com -showcerts 2>/dev/null | grep -E \'^ *[0-9] s:|^ *i:\'','Each “i” (issuer) should match the next “s” (subject).'],
+m:[['Works in my browser','Some browsers find a missing intermediate for you. Your backend service often will not, so it fails there first.'],['Root and intermediate','The root is trusted because it is on your list. An intermediate is trusted only because the root signed it.']],
+f:[['Why not sign everything with the root?','Then the root key would be in daily use. If it leaked, everything would have to be replaced.'],['A client says “unable to get local issuer certificate”. First guess?','An intermediate is missing, or the client does not trust that root. Look at the chain the server sends.']],
+r:[['e','A real chain, Let’s Encrypt','https://letsencrypt.org/certificates/'],['h','Test any site, SSL Labs','https://www.ssllabs.com/ssltest/'],['r','Certificate checks, Okta developer book','https://developer.okta.com/books/api-security/tls/certificate-verification/']]},
+{d:[['TLS 1.3 in four steps','The browser says hello and sends its half of a key exchange. The server answers with its half, its certificate and a signature. Both sides work out the same secret. Then data flows, encrypted.'],['Why old recordings stay safe','The shared secret is made fresh each time and thrown away. So a thief who records traffic and later steals the server’s private key still cannot read it. This is called forward secrecy.'],['Mutual TLS','Normally only the server shows a certificate. In mutual TLS, the client shows one too. Services inside a company often use it to recognise each other.']],
+t:['See which TLS version a site uses.','curl -sv -o /dev/null https://github.com 2>&1 | grep -E \'SSL connection|subject:|issuer:\'','Look for TLSv1.3 and the issuer you met in lesson 5.'],
+m:[['SSL and TLS','SSL is the old, unsafe version. People still say SSL when they mean TLS.'],['HTTPS hides everything','It hides the content. Others on the network can still see which server you connect to, and roughly how much data you send.']],
+f:[['Where should TLS end, at the load balancer or the app?','Ending at the load balancer is simple. If the inside network is not trusted, encrypt again from there to the app.'],['What does post-quantum change in TLS?','Key agreement moves first, usually by combining ML-KEM with a classic method. Certificates and signatures follow.']],
+r:[['h','Every byte of a TLS 1.3 connection, explained','https://tls13.xargs.org/'],['e','TLS in plain English, freeCodeCamp','https://www.freecodecamp.org/news/what-is-tls-transport-layer-security-encryption-explained-in-plain-english/'],['r','TLS chapter, High Performance Browser Networking','https://hpbn.co/transport-layer-security-tls/'],['r','The TLS 1.3 standard','https://www.rfc-editor.org/rfc/rfc8446']]},
+{d:[['How it is tested','FIPS 140-3 is a US standard for cryptographic modules. It has four levels. Higher levels ask for stronger physical protection, such as detecting tampering and wiping keys.'],['Three ways to use one','Buy and run your own. Rent a dedicated one in the cloud, such as AWS CloudHSM. Or use a KMS that has HSMs behind it, which is the least work and the least control.'],['The costs','HSMs are expensive and can handle only so many operations a second. You also need spares in more than one place, because losing the only copy of a key can mean losing the data.']],
+t:null,
+m:[['HSM and TPM','A TPM is a small chip that protects one computer’s own keys. An HSM serves many apps and does far more work.'],['An HSM makes the system secure','It protects the key. Weak permissions in front of it can still let the wrong app use it.']],
+f:[['How do you back up a key that cannot leave?','It can leave in encrypted form, wrapped by another key, to another trusted HSM.'],['When is a software key good enough?','For low-risk or test data, where cost matters and no rule requires hardware. Say that it is a trade-off.']],
+r:[['r','What is an HSM? TechTarget','https://www.techtarget.com/searchsecurity/definition/hardware-security-module-HSM'],['r','AWS CloudHSM introduction','https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html'],['r','The FIPS 140-3 standard','https://csrc.nist.gov/pubs/fips/140-3/final']]},
+{d:[['What apps actually call','A few simple actions: create a key, encrypt, decrypt, sign, verify, and generate a data key. The app sends a key ID, never the key.'],['A family of keys','Keys protect other keys. A root key in the HSM protects the KMS keys, those protect data keys, and data keys protect the data. So only a few keys need the strongest protection.'],['Deleting is dangerous','If you delete a key, everything it locked is lost for good. So AWS KMS makes you wait 7 to 30 days before deletion. Disabling a key first is the safer step.']],
+t:null,
+m:[['KMS and a secrets manager','A secrets manager stores values, such as passwords, and hands them out. A KMS holds keys and does the work without handing them out.'],['Key ID and key','A key ID is only a name. It is fine in config. The key material is not.']],
+f:[['What if the KMS is down?','Apps cannot decrypt new data keys. Run it in several zones, retry with care, and cache data keys for a short time, accepting some risk.'],['How do you stop one team using another team’s key?','Separate keys, a policy on each key, and a log of every use.']],
+r:[['r','AWS KMS overview','https://docs.aws.amazon.com/kms/latest/developerguide/overview.html'],['r','What is Vault? HashiCorp','https://developer.hashicorp.com/vault/docs/about-vault/what-is-vault'],['r','Key management advice, OWASP','https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html']]},
+{d:[['Writing, step by step','Ask the KMS for a data key. It returns two copies: one open, one locked. Encrypt the data with the open copy, delete it from memory, and store the locked copy beside the data.'],['Reading, step by step','Send the locked data key to the KMS. It checks permission, writes a log line and returns the open key. Decrypt the data, then forget the key again.'],['Caching is a trade-off','Reusing a data key for a few minutes means fewer KMS calls and less waiting. But if that key leaks, more data is exposed. Set limits on time and on how much it protects.']],
+t:['A tiny version on your laptop. Your RSA pair from lesson 1 plays the KMS key.','openssl rand 32 > data.key\necho "a big film" > film.txt\nopenssl enc -aes-256-cbc -pbkdf2 -pass file:data.key -in film.txt -out film.enc\nopenssl pkeyutl -encrypt -pubin -inkey public.pem -in data.key -out data.key.enc\nrm data.key\nopenssl pkeyutl -decrypt -inkey private.pem -in data.key.enc -out data.key\nopenssl enc -d -aes-256-cbc -pbkdf2 -pass file:data.key -in film.enc','After “rm data.key”, only the private key can bring the film back.'],
+m:[['Data key and KMS key','The data key leaves the KMS and does the heavy work. The KMS key stays in.'],['Double encryption','The data is encrypted once. It is the data key that gets encrypted by a second key.']],
+f:[['Why is this good for rotation?','You can lock the small data keys again under a new main key without touching the large data.'],['One data key for all files, or one each?','One each limits the damage from a leak, but costs more KMS calls. Many systems choose one per file or per batch.']],
+r:[['r','Envelope encryption, Google Cloud','https://docs.cloud.google.com/kms/docs/envelope-encryption'],['h','AWS Encryption SDK','https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/introduction.html']]},
+{d:[['Automatic or by hand','AWS KMS can rotate suitable symmetric keys for you, every 365 days by default. The key ID stays the same, so apps change nothing. Other kinds, such as signing key pairs, need a new key and a planned switch.'],['Rotating a signing key','Publish the new public key first. Wait until every checker has it. Start signing with the new key. Keep the old public key while old signatures still need checking.'],['Rotation and emergency','Planned rotation is calm. After a leak you must stop the old key, find what it touched and maybe encrypt that data again. Practise it before you need it.']],
+t:null,
+m:[['Rotating and revoking','Rotating means new work uses a new key. Revoking means nobody should trust the old one any more.'],['More often is always better','Each change can break something. Choose a period you can automate, and that your rules require.']],
+f:[['Does rotation help if a thief already has the old key?','Only for new data. What was locked with the old key is still exposed until it is encrypted again.'],['How do you rotate with no downtime?','Allow both versions for a time: read with either, write with the new one, then retire the old one.']],
+r:[['r','Rotation advice and its effects, AWS','https://docs.aws.amazon.com/prescriptive-guidance/latest/aws-kms-best-practices/data-protection-key-rotation.html'],['r','Key rotation, Google Cloud','https://docs.cloud.google.com/kms/docs/key-rotation'],['r','Key management standard, NIST SP 800-57','https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final']]},
+{d:[['Two lists in AWS','An IAM policy says what a person or app may do. A key policy sits on the key and says who may use it. AWS looks at both, and an explicit “deny” always wins.'],['Apps need an identity too','A pod should not carry a long-lived password. It is better to prove what it is, and get a credential that expires within hours. A stolen one then soon stops working.'],['Split the power','The person who manages a key should not also be able to use it to read data. This is separation of duties. One dishonest or hacked account then cannot do everything.']],
+t:null,
+m:[['Role and user','A user is one identity. A role is a set of permissions that someone or something takes on for a while.'],['Inside the network and trusted','Being inside is not an identity. Check every request. People call this zero trust.']],
+f:[['How do you find permissions that are too wide?','Compare what is allowed with what the logs show is used, then remove the rest step by step.'],['An app needs to decrypt only its own data. How?','Give it its own key, or a rule that checks the context sent with each request.']],
+r:[['r','IAM best practices, AWS','https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html'],['r','Permissions in Kubernetes (RBAC)','https://kubernetes.io/docs/reference/access-authn-authz/rbac/'],['r','Authorisation advice, OWASP','https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html']]},
+{d:[['A useful log line','Who, what action, which key ID, when, from where, and allowed or refused. Refusals matter as much as successes, because they show someone trying doors.'],['Keep the book safe','Send logs to a separate place where the app and its admins cannot change them. In AWS, CloudTrail records KMS calls, and many teams store them in a separate account.'],['Turn lines into alerts','Nobody reads millions of lines. Watch for a few signs: a sudden jump in use, a new caller, use at a strange hour, many refusals, or a request to delete a key.']],
+t:null,
+m:[['Audit log and debug log','A debug log helps you fix code and may be deleted soon. An audit log is evidence, so it is protected and kept.'],['Logging prevents attacks','It mostly helps you notice and prove. It needs alerts and someone to act.']],
+f:[['A key was used 5,000 times at night. What do you do?','Check if it is a known job. If not, cut the caller’s access, keep the logs, and find what was signed or opened.'],['If the log system is down, should the KMS stop?','It depends on the rules. High-security systems may refuse. Others queue the logs safely and raise an alert.']],
+r:[['r','What to log, OWASP','https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html'],['r','Audit logs in Kubernetes','https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/']]},
+{d:[['It is really a process','A container is a normal Linux process with walls around it. Namespaces limit what it can see. Control groups limit how much memory and processor it can use.'],['Images are made of layers','Each step in a Dockerfile adds a layer. Unchanged layers are reused, so builds are quicker. But a secret added in one layer and deleted in the next is still inside the image.'],['Make it safer','Start from a small base image, do not run as the root user, scan for known problems, and pass secrets in when it runs, not when it is built.']],
+t:null,
+m:[['Container and virtual machine','A virtual machine has its own full operating system. Containers share the host’s kernel, so they start faster but are less separated.'],['Docker and containers','Docker is one tool for making and running them. Kubernetes often uses another, such as containerd.']],
+f:[['Where does data go when a container is removed?','What was written inside is lost. Keep it in a volume, a database or object storage.'],['How do you know an image was not changed?','Refer to it by its hash, and sign it so the cluster can check. That is lessons 2 and 3 again.']],
+r:[['h','Get started with Docker','https://docs.docker.com/get-started/'],['e','What even is a container? Julia Evans','https://jvns.ca/blog/2016/10/10/what-even-is-a-container/'],['r','Docker security, OWASP','https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html']]},
+{d:[['Who does what','The API server takes requests. A database called etcd remembers the wanted state. The scheduler picks a machine for each pod. Controllers fix differences. On each machine, the kubelet starts the containers.'],['Healthy or not','A liveness probe asks “should I restart you?” A readiness probe asks “can you take traffic now?” Mixing them up can cause endless restarts.'],['Secrets and your KMS','Kubernetes can encrypt secrets in etcd using an outside KMS. This is envelope encryption from lesson 11, in a place your team may well use.']],
+t:['See why a Kubernetes secret is not hidden by default.','printf \'my-password\' | base64\nprintf \'bXktcGFzc3dvcmQ=\' | base64 -d','No key was needed to read it back. Base64 is only a way of writing.'],
+m:[['Pod and container','A pod is the smallest thing Kubernetes runs. It usually holds one container, sometimes a helper too.'],['Service and deployment','A deployment keeps pods running. A service gives them one steady address.']],
+f:[['How does an update happen without downtime?','A rolling update starts new pods, waits until they are ready, then removes old ones a few at a time.'],['A pod keeps restarting. Where do you look?','Its events, the logs of the last run, its memory limit and its liveness probe.']],
+r:[['h','Kubernetes basics tutorial','https://kubernetes.io/docs/tutorials/kubernetes-basics/'],['r','Secrets, Kubernetes docs','https://kubernetes.io/docs/concepts/configuration/secret/'],['r','Encrypting stored data, Kubernetes docs','https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/']]},
+{d:[['Who is responsible','AWS looks after the buildings, machines and basic services. You look after your data, your permissions and your settings. This is the shared responsibility model, and many cloud leaks come from the customer’s side.'],['Networks','A VPC is your private network. Public subnets can be reached from the internet and private ones cannot, unless you allow it. Security groups are small firewalls around each machine or service.'],['Roles instead of keys','Code in AWS should use a role, which gives short-lived credentials. Fixed access keys in code or config are a classic leak.']],
+t:null,
+m:[['Region and zone','A region is an area, such as Mumbai. It holds several availability zones, each with its own power and network.'],['Managed and serverless','Managed means AWS runs the software for you. Serverless also hides the machines, and you pay per use.']],
+f:[['How would you run a service that must not go down?','Several copies in at least two zones, a load balancer, a database with a standby, and tested recovery.'],['How do you cut an AWS bill?','Measure first. Then remove unused things, choose the right sizes, and use long-term discounts for steady work.']],
+r:[['r','Security design, AWS Well-Architected','https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html'],['r','What is EKS?','https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html'],['r','IAM best practices, AWS','https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html']]},
+{d:[['What breaks and what does not','A large quantum computer could break RSA and elliptic curves, using Shor’s algorithm. AES and SHA-256 are only weakened, and AES-256 is still considered safe.'],['The new standards','NIST published three in 2024. ML-KEM, FIPS 203, is for agreeing keys. ML-DSA, FIPS 204, is for signatures. SLH-DSA, FIPS 205, is a slower signature backup built only on hashes.'],['The three sizes of ML-DSA','ML-DSA-44 has 2,420-byte signatures, ML-DSA-65 has 3,309 and ML-DSA-87 has 4,627. Bigger numbers mean more security. Public keys are 1,312, 1,952 and 2,592 bytes.']],
+t:null,
+m:[['Quantum cryptography and post-quantum','Post-quantum methods run on normal computers. Quantum cryptography needs special physical equipment.'],['Dilithium and ML-DSA','ML-DSA came from Dilithium, but the final standard is slightly different and they do not work together.']],
+f:[['No such quantum computer exists. Why act now?','Changing systems takes years, saved traffic can be opened later, and some devices stay in use for decades.'],['Why not choose the largest ML-DSA?','Larger keys and signatures cost space and network. Many use 65 as a middle choice, unless rules ask for 87.']],
+r:[['r','Post-quantum project, NIST','https://csrc.nist.gov/projects/post-quantum-cryptography'],['e','The state of the post-quantum internet, 2024, Cloudflare','https://blog.cloudflare.com/pq-2024/'],['h','Open Quantum Safe, code to try','https://openquantumsafe.org/'],['r','The ML-DSA standard, FIPS 204','https://csrc.nist.gov/pubs/fips/204/final']]},
+{d:[['Start with a list','You cannot change what you have not found. List every place that signs or checks: code, libraries, certificates, devices, partners. Note the owner, and how hard each one is to update.'],['Hybrid, for a while','Some systems use an old and a new method together. An attacker must then break both. It costs more size and complexity, so plan when to stop.'],['Dates people mention','A NIST draft proposes ending common RSA and curve sizes by 2035, with some discouraged from 2030. UK guidance suggests finding everything by 2028, moving the most important parts by 2031, and finishing by 2035.']],
+t:null,
+m:[['Supporting and using','A system that can check ML-DSA has not moved yet. Track how many signatures are really made with it.'],['Migration and rotation','Rotation keeps the method and changes the key. Migration changes the method, so formats and sizes change too.']],
+f:[['How do you know it is safe to turn RSA off?','Measure who still uses it. When that reaches zero for an agreed time, disable it first, and delete later.'],['What would you test first?','Large signatures in real paths: database columns, message limits, headers, devices with little memory, and speed.']],
+r:[['r','Migration dates, UK NCSC','https://www.ncsc.gov.uk/guidance/pqc-migration-timelines'],['r','Transition draft, NIST IR 8547','https://csrc.nist.gov/pubs/ir/8547/ipd'],['r','Post-quantum work at AWS','https://aws.amazon.com/security/post-quantum-cryptography/'],['r','ML-DSA keys in AWS KMS','https://docs.aws.amazon.com/kms/latest/developerguide/mldsa.html']]},
+{d:[['A plan for “design a KMS”','Ask first: how many keys, how many requests, which rules apply? Then give the actions, how keys are stored, the path of one request, access rules, logs, rotation, and what happens when parts fail.'],['Say the trade-offs','Cache data keys for speed, or not, for safety? One region for simplicity, or several to survive a disaster? There is no perfect answer. Say what you choose and what you give up.'],['When you do not know','Say what you do know, how you would find out, and your best guess. “I have not used CloudHSM. I know it gives more control than KMS, so I would first check the cost.”']],
+t:null,
+m:[['Knowing and showing','Interviewers can only judge what you say. Say your assumptions and reasons, not just the result.'],['We and I','Use “we” for the team’s decision and “I” for your own work. Both are good.']],
+f:[['How would you explain your work to someone outside tech?','“We look after the digital keys that prove messages are genuine, and we are replacing them with ones that future computers should not break.”'],['What would you improve in your current system?','Pick one real thing, the reason, and the first small step. Leave out confidential details.']],
+r:[['r','System Design Primer','https://github.com/donnemartin/system-design-primer'],['e','System design in a hurry, Hello Interview','https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction'],['h','Coding roadmap, NeetCode','https://neetcode.io/roadmap']]}];
 const ASK=[['before','Before: what existed, and who used it?'],['why','Why change it? What if nothing was done?'],['risk','What could have broken, and for whom?'],['choice','What other way was possible, and why not that?'],['mine','My part: what did I change, test or look into?'],['proof','How did we know it worked? How would we go back?']];
 const STAGES=['Want to apply','Applied','Recruiter call','Interviews','Offer','Closed'];
 
@@ -138,12 +244,10 @@ async function connect(){
       Object.keys(S).forEach(k=>{if(busy[k]&&S[k])N[k]=S[k]});
       for(const k in N)if(!N[k])delete N[k];
       S=N;clearTimeout(slow);
-      if(!ready){status('Progress is saved privately to your account.');const first=location.hash===''||location.hash==='#learn';flush();if(first)route()}else sync();
+      if(!ready){status('Progress is saved privately to your account.');flush()}else sync();
     },()=>{clearTimeout(slow);status('Could not load your saved progress. Reload before writing anything.')});
   }catch{clearTimeout(slow);status('Could not load your saved progress. Reload before writing anything.')}
 }
-let long=true;try{long=localStorage.getItem('mins')!=='30'}catch{}
-
 /* voice and feedback */
 let mic=null,ai=null,target=null;
 async function extras(){
@@ -153,7 +257,6 @@ async function extras(){
     d.onState(({state,reason})=>{$$('[data-mic]').forEach(b=>{b.textContent=state!=='idle'&&target?.id===b.dataset.mic?'Stop speaking':'Speak'});if(reason==='not_granted'){mic=null;$$('[data-mic]').forEach(b=>b.hidden=true);status('Voice is off. You can type instead.')}})}).catch(()=>{});
   claude.use('sample').then(s=>{if(s){ai=s;$$('[data-fb]').forEach(b=>b.hidden=false)}}).catch(()=>{});
 }
-const answer=(id,doc,f,q,hint='')=>`<label for="${id}">Your answer</label><textarea id="${id}" data-doc="${doc}" data-f="${f}" placeholder="Answer first, then the reason, then an example. Rough is fine."></textarea><div class="row"><button data-time="60">Start 1 minute</button><span class="timer" aria-live="off"></span><button data-mic="${id}" ${mic?'':'hidden'}>Speak</button><button data-fb="${id}" data-q="${esc(q)}" data-hint="${esc(hint)}" ${ai?'':'hidden'}>Get feedback</button></div><div class="fb" id="${id}-fb" hidden></div>`;
 async function feedback(b){
   const t=$('#'+b.dataset.fb),out=$('#'+b.dataset.fb+'-fb');out.hidden=false;
   if(t.value.trim().length<15){out.textContent='Write or say at least a sentence first.';return}
@@ -163,41 +266,58 @@ async function feedback(b){
   b.disabled=false;
 }
 
+
+const TYPE={e:'Easy read',h:'Hands-on',r:'Reference',v:'Videos'};
+const GROUP=[['Keys and secrets','The four building blocks. Everything else uses them.'],['Trust','How you know whose key it is.'],['The vault','How keys are protected and managed at scale. This is your team’s world.'],['Running it for real','Where these systems run, and what is changing.']];
+const res=i=>[['e',L[i].a[0],L[i].a[1]],...D[i].r,['v','Search short videos on this topic','https://www.youtube.com/results?search_query='+encodeURIComponent(L[i].v)]];
+const resRow=r=>`<div class="res"><span>${TYPE[r[0]]}</span><a href="${esc(r[2])}" target="_blank" rel="noopener">${r[1]}</a></div>`;
+const answer=(id,doc,f,q,hint='')=>`<label for="${id}">Your answer</label><textarea id="${id}" data-doc="${doc}" data-f="${f}" placeholder="Rough notes are fine."></textarea><div class="row"><button data-fb="${id}" data-q="${esc(q)}" data-hint="${esc(hint)}" ${ai?'':'hidden'}>Get feedback</button><button data-mic="${id}" ${mic?'':'hidden'}>Speak</button><button data-time="60">1-minute timer</button><span class="timer"></span></div><div class="fb" id="${id}-fb" hidden></div>`;
+
 /* views */
 const done=i=>S['lesson-'+(i+1)]?.done;
 const next=()=>{const i=L.findIndex((_,i)=>!done(i));return i<0?L.length-1:i};
 let cur=0;
+const svg=i=>`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true">${PIC[STAGE[L[i].s][0]]}</svg>`;
 const pm='<svg class="pm" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="30"/><path d="M36 51l10 10 19-22" stroke-width="7"/></svg>';
-const sheet=()=>L.map((l,i)=>`<button class="stamp" style="--c:${STAGE[l.s][1]}" data-go="${i}" ${i===cur?'aria-current="true"':''} aria-label="Lesson ${i+1}, ${esc(l.t)}${done(i)?', done':''}"><span><svg class="pic" viewBox="0 0 100 100" aria-hidden="true">${PIC[STAGE[l.s][0]]}</svg><b>${i+1}</b><i>${l.n}</i>${done(i)?pm:''}</span></button>`).join('');
-function tally(){const n=L.filter((_,i)=>done(i)).length,w=new Date();w.setDate(w.getDate()-6);const from=w.getFullYear()+'-'+String(w.getMonth()+1).padStart(2,'0')+'-'+String(w.getDate()).padStart(2,'0');const d=new Set(L.map((_,i)=>done(i)).filter(x=>x&&x>=from)).size;return n?`${n} of 20 postmarked. You studied on ${d} of the last 7 days.`:'Start with stamp 1. It takes about half an hour.'}
-function learn(i){
-  cur=i;const l=L[i],id='lesson-'+(i+1);
-  $('#view').innerHTML=`<section class="hero g"><div><div><h1>Crypto in twenty stamps</h1><p>One short story a day, from a secret key to a full system you can explain in an interview.</p><p id="tally" class="small"></p><div class="row" role="group" aria-label="Time today"><button data-min="30" aria-pressed="${!long}">30 minutes</button><button data-min="60" aria-pressed="${long}">60 minutes</button></div></div><div class="sheet" id="sheet"></div></div></section>
-  <section class="g sec" id="lesson"><div class="lesson"><article><h2>${i+1}. ${l.t}</h2><div class="story" style="margin-top:18px">${l.p.map(x=>`<p>${x}</p>`).join('')}</div><div class="terms"><p><b>What it is.</b> ${l.w}</p><p><b>Why it exists.</b> ${l.y}</p><p><b>What breaks without it.</b> ${l.b}</p></div>
-  <h3>Quick check</h3>${l.q.map((q,k)=>`<fieldset data-quiz="${k}"><legend>${q[0]}</legend>${q[1].map((o,m)=>`<button class="opt" data-opt="${m}">${o}</button>`).join('')}<p class="small" role="status"></p></fieldset>`).join('')}</article>
-  <div><h3 style="margin-top:0">Write 3 lines from memory</h3><label for="lines" class="small">Do not look back at the story</label><textarea id="lines" data-doc="${id}" data-f="lines"></textarea>
-  <h3>Say it aloud</h3><p>${l.say}</p>${answer('say',id,'say',l.say,l.w+' '+l.y+' '+l.b)}
-  <div ${long?'':'hidden'}><h3>Go a little deeper</h3><p>Read: <a href="${l.a[1]}" target="_blank" rel="noopener">${l.a[0]}</a><br>Watch, if you like: <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(l.v)}" target="_blank" rel="noopener">short videos on this</a></p><h3>One coding problem</h3><p><a href="https://leetcode.com/problems/${l.lc[1]}/" target="_blank" rel="noopener">${l.lc[0]}</a>. Say your approach before you type. Try for 20 minutes, then look.</p><h3>For your interviews</h3><p>${l.j}</p></div>
-  <div class="row" style="margin-top:28px"><button class="main" id="mark"></button>${i<19?`<button data-go="${i+1}">Next lesson</button>`:''}</div></div></div></section>`;
-  sync();
+const sheet=()=>L.map((l,i)=>`<a class="stamp" style="--c:${STAGE[l.s][1]}" href="#day-${i+1}" aria-label="Lesson ${i+1}, ${l.t}${done(i)?', done':''}"><span>${svg(i)}<b>${i+1}</b><i>${l.n}</i>${done(i)?pm:''}</span></a>`).join('');
+const lists=()=>GROUP.map((g,s)=>`<div class="stage"><h2>${g[0]}</h2><p>${g[1]}</p><div class="list">${L.map((l,i)=>l.s===s?`<a class="les" style="--c:${STAGE[s][1]}" href="#day-${i+1}"><b>${i+1}</b><div><h3>${l.t}</h3><p>${l.w}</p></div><em>${done(i)?'Done':''}</em></a>`:'').join('')}</div></div>`).join('');
+function learn(){
+  $('#view').innerHTML=`<section class="hero g"><div><div><h1>Crypto in twenty stamps</h1><p>Cryptography and key management in 20 short lessons. Read the basics in about 5 minutes, or go deeper when you want more.</p><div class="bar"><i id="bar"></i></div><p id="tally"></p><a class="btn main" id="go"></a></div><div class="sheet" id="sheet"></div></div></section><section class="g sec" style="padding-top:0"><div id="lists"></div></section>`;sync();
+}
+function lesson(i,tab){
+  cur=i;const l=L[i],d=D[i],id='lesson-'+(i+1),h='#day-'+(i+1);
+  const tabs=[['','Basics','5 minutes'],['-deeper','Go deeper','20 minutes'],['-practice','Practice','Optional']];
+  const foot=(a,b)=>`<div class="row" style="margin-top:34px"><button class="main" id="mark"></button><a class="btn" href="${a}">${b}</a></div>`;
+  const nextL=i<19?['#day-'+(i+2),'Next: '+L[i+1].t]:['#practice','Interview questions'];
+  const body={
+  '':()=>`<div class="story">${l.p.map(x=>`<p>${x}</p>`).join('')}</div><div class="terms"><p><b>What it is.</b> ${l.w}</p><p><b>Why it exists.</b> ${l.y}</p><p><b>What breaks without it.</b> ${l.b}</p></div><h2>Quick check</h2>${l.q.map((q,k)=>`<fieldset data-quiz="${k}"><legend>${q[0]}</legend>${q[1].map((o,m)=>`<button class="opt" data-opt="${m}">${o}</button>`).join('')}<p class="small" role="status"></p></fieldset>`).join('')}${foot(h+'-deeper','Go deeper')}`,
+  '-deeper':()=>`${d.d.map(x=>`<h2>${x[0]}</h2><p>${x[1]}</p>`).join('')}${d.t?`<h2>Try it on your Mac or Linux terminal</h2><p>${d.t[0]}</p><div class="code"><button data-copy>Copy</button><pre tabindex="0">${esc(d.t[1])}</pre></div><p>${d.t[2]}</p>`:''}<h2>Easy to mix up</h2>${d.m.map(x=>`<h3>${x[0]}</h3><p>${x[1]}</p>`).join('')}<h2>What an interviewer may ask next</h2>${d.f.map(x=>`<details><summary>${x[0]}</summary><div>${x[1]}</div></details>`).join('')}<h2>More to read and try</h2>${res(i).map(resRow).join('')}${foot(...nextL)}`,
+  '-practice':()=>`<p>Skip anything you do not need. You can finish a lesson without this page.</p><details open><summary>Write 3 lines from memory</summary><div><label for="lines">Your 3 lines</label><textarea id="lines" data-doc="${id}" data-f="lines"></textarea></div></details><details><summary>Answer an interview question, typed or spoken</summary><div><p>${l.say}</p>${answer('say',id,'say',l.say,l.w+' '+l.y+' '+l.b)}</div></details><details><summary>Solve one coding problem</summary><div><p><a href="https://leetcode.com/problems/${l.lc[1]}/" target="_blank" rel="noopener">${l.lc[0]}</a> on LeetCode. Try for 20 minutes before you look at a solution.</p></div></details><details><summary>Connect it to your own work</summary><div><p>${l.j}</p></div></details>${foot(...nextL)}`};
+  $('#view').innerHTML=`<header class="head g" style="--c:${STAGE[l.s][1]}">${svg(i)}<div><a href="#learn">All lessons</a></div><h1>${l.t}</h1><p>Lesson ${i+1} of 20, ${GROUP[l.s][0].toLowerCase()}</p><nav class="tabs" aria-label="Lesson pages">${tabs.map(t=>`<a href="${h+t[0]}" ${t[0]===tab?'aria-current="page"':''}>${t[1]}<small>${t[2]}</small></a>`).join('')}</nav></header><section class="g sec"><div class="page"><article>${body[tab]()}</article><aside><h3>${GROUP[l.s][0]}</h3>${L.map((x,k)=>x.s===l.s?`<a href="#day-${k+1}" ${k===i?'aria-current="true"':''}>${k+1}. ${x.t}</a>`:'').join('')}</aside></div></section>`;sync();
+}
+function library(){
+  $('#view').innerHTML=`<section class="g sec"><div><h1>Library</h1><p style="margin-top:12px">Every article, tool and reference in the course. Easy reads first if you are new to a topic.</p><div class="row"><div style="flex:1 1 220px"><label for="lf">Search</label><input id="lf" type="search"></div><div style="flex:0 1 200px"><label for="lt">Type</label><select id="lt"><option value="">All types</option>${Object.entries(TYPE).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div></div><div id="lib"></div></div></section>`;
+  const draw=()=>{const f=$('#lf').value.toLowerCase(),t=$('#lt').value;$('#lib').innerHTML=L.map((l,i)=>{const r=res(i).filter(x=>(!t||x[0]===t)&&(l.t+' '+l.n+' '+x[1]).toLowerCase().includes(f));return r.length?`<div class="stage"><h2><a href="#day-${i+1}" style="color:inherit">${l.t}</a></h2><div style="margin-top:12px">${r.map(resRow).join('')}</div></div>`:''}).join('')||'<p>Nothing matches. Try a shorter word.</p>'};
+  $('#lf').oninput=draw;$('#lt').onchange=draw;draw();
 }
 function practice(){
-  $('#view').innerHTML=`<section class="g sec"><div><h2>Interview practice</h2><p style="margin-top:12px">Pick one. Think for five seconds, then answer: point, reason, example, trade-off.</p><div class="row"><label for="find" style="margin:0">Search questions and lessons</label><input id="find" type="search" style="max-width:340px"></div><div id="qs"></div></div></section>`;
+  $('#view').innerHTML=`<section class="g sec"><div><h1>Interview questions</h1><p style="margin-top:12px">Open one, think, then type or say your answer. A simple order helps: point, reason, example, trade-off.</p><div class="row"><div style="flex:0 1 340px"><label for="find">Search questions and lessons</label><input id="find" type="search"></div></div><div id="qs"></div></div></section>`;
   const draw=()=>{const f=$('#find').value.toLowerCase();
-    const qs=Q.map((q,i)=>[q,i]).filter(([q])=>q.join(' ').toLowerCase().includes(f)),ls=f?L.map((l,i)=>[l,i]).filter(([l])=>[l.t,l.n,l.w,l.y,...l.p].join(' ').toLowerCase().includes(f)):[];
-    $('#qs').innerHTML=(ls.length?`<p>Lessons: ${ls.map(([l,i])=>`<a href="#day-${i+1}">${l.t}</a>`).join(', ')}</p>`:'')+(qs.map(([q,i])=>`<details class="item" data-q="${i}"><summary style="cursor:pointer"><h3 style="display:inline">${q[1]}</h3> <span class="small">${q[0]}</span></summary><div style="margin-top:14px"><p class="small">A good answer covers: ${q[2]}</p>${answer('q'+i,'answer-'+i,'text',q[1],q[2])}</div></details>`).join('')||'<p>No question matches. Try a shorter word.</p>');sync()};
+    const qs=Q.map((q,i)=>[q,i]).filter(([q])=>q.join(' ').toLowerCase().includes(f)),ls=f?L.map((l,i)=>[l,i]).filter(([l,i])=>[l.t,l.n,l.w,l.y,...l.p,...D[i].d.flat()].join(' ').toLowerCase().includes(f)):[];
+    $('#qs').innerHTML=(ls.length?`<p>Lessons: ${ls.map(([l,i])=>`<a href="#day-${i+1}">${l.t}</a>`).join(', ')}</p>`:'')+([...new Set(Q.map(q=>q[0]))].map(c=>{const x=qs.filter(([q])=>q[0]===c);return x.length?`<div class="stage"><h2 style="margin-bottom:12px">${c}</h2>${x.map(([q,i])=>`<details><summary>${q[1]}</summary><div><p class="small">A good answer covers: ${q[2]}</p>${answer('q'+i,'answer-'+i,'text',q[1],q[2])}</div></details>`).join('')}</div>`:''}).join('')||'<p>No question matches. Try a shorter word.</p>');sync()};
   $('#find').oninput=draw;draw();
 }
 function stories(){
-  $('#view').innerHTML=`<section class="g sec"><div><h2>Three stories to tell</h2><p style="margin-top:12px">Upgrades and migrations count. Blanks are fine: each one is a question to ask a colleague. Leave out company names and anything confidential.</p>${['A migration or upgrade','A bug, incident or mistake','An earlier project'].map((t,k)=>{const id='story-'+(k+1);return `<div class="item"><h3>${t}</h3><div class="two" style="margin-top:14px">${ASK.map(([f,q])=>`<div><label for="${id}-${f}">${q}</label><textarea id="${id}-${f}" data-doc="${id}" data-f="${f}"></textarea></div>`).join('')}</div><h3 style="margin-top:22px">Tell it in one minute</h3>${answer(id+'-tell',id,'tell','Tell me about this project: '+t,'Problem, risk, your own part, result, trade-off')}</div>`}).join('')}</div></section>`;sync();
+  $('#view').innerHTML=`<section class="g sec"><div><h1>Three stories to tell</h1><p style="margin-top:12px">Upgrades and migrations count. Blanks are fine: each one is a question to ask a colleague. Leave out company names and anything confidential.</p>${['A migration or upgrade','A bug, incident or mistake','An earlier project'].map((t,k)=>{const id='story-'+(k+1);return `<div class="item"><h3>${t}</h3><div class="two" style="margin-top:14px">${ASK.map(([f,q])=>`<div><label for="${id}-${f}">${q}</label><textarea id="${id}-${f}" data-doc="${id}" data-f="${f}"></textarea></div>`).join('')}</div><h3 style="margin-top:22px">Put it together</h3>${answer(id+'-tell',id,'tell','Tell me about this project: '+t,'Problem, risk, your own part, result, trade-off')}</div>`}).join('')}</div></section>`;sync();
 }
 function jobs(){
-  $('#view').innerHTML=`<section class="g sec"><div><h2>Job search</h2><p style="margin-top:12px">List roles now. Apply to a few practice companies first and your favourites last, once your stories feel easy.</p><form id="add" class="row"><div style="flex:1 1 200px"><label for="co">Company</label><input id="co" required maxlength="80"></div><div style="flex:1 1 200px"><label for="ro">Role</label><input id="ro" maxlength="100"></div><button class="main" style="align-self:end">Add</button></form><div id="list"></div></div></section>`;
+  $('#view').innerHTML=`<section class="g sec"><div><h1>Job search</h1><p style="margin-top:12px">List roles now. Apply to a few practice companies first and your favourites last, once your stories feel easy.</p><form id="add" class="row"><div style="flex:1 1 200px"><label for="co">Company</label><input id="co" required maxlength="80"></div><div style="flex:1 1 200px"><label for="ro">Role</label><input id="ro" maxlength="100"></div><button class="main" style="align-self:end">Add</button></form><div id="list"></div></div></section>`;
   $('#add').onsubmit=e=>{e.preventDefault();put('job-'+Date.now(),{co:$('#co').value.trim(),ro:$('#ro').value.trim(),st:STAGES[0],nx:'',at:Date.now()});e.target.reset();$('#co').focus();sync()};sync();
 }
 let jobKeys='';
 function sync(){
-  if($('#sheet')){$('#sheet').innerHTML=sheet();$('#tally').textContent=tally();const d=done(cur);$('#mark').textContent=d?'Postmarked. Undo':'Postmark this lesson'}
+  if($('#sheet')){$('#sheet').innerHTML=sheet();$('#lists').innerHTML=lists();const n=L.filter((_,i)=>done(i)).length,k=next();$('#bar').style.width=n*5+'%';$('#tally').textContent=n+' of 20 lessons done';$('#go').textContent=n===20?'Review lesson 20':(n?'Continue: ':'Start: ')+L[k].t;$('#go').href='#day-'+(k+1)}
+  if($('#mark'))$('#mark').textContent=done(cur)?'Done. Undo':'Mark as done';
   if($('#list')){const ids=Object.keys(S).filter(k=>k.startsWith('job-')).sort().reverse(),k=ids.join();
     if(k!==jobKeys||!$('#list').innerHTML){jobKeys=k;$('#list').innerHTML=ids.map(id=>`<div class="item job"><div><b></b><br><span class="small"></span></div><div><label for="${id}-st">Stage</label><select id="${id}-st" data-doc="${id}" data-f="st">${STAGES.map(s=>`<option>${s}</option>`).join('')}</select></div><div><label for="${id}-nx">Next step and date</label><input id="${id}-nx" data-doc="${id}" data-f="nx"></div><button data-rm="${id}">Remove</button></div>`).join('')||'<p class="item">No roles yet. Add the first one you would love to get.</p>';
       $$('.job').forEach((r,i)=>{$('b',r).textContent=S[ids[i]].co;$('.small',r).textContent=S[ids[i]].ro||''})}}
@@ -206,9 +326,8 @@ function sync(){
 let tick;
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const D=b.dataset;
-  if(D.go){const h='#day-'+(+D.go+1);if(location.hash===h)$('#lesson').scrollIntoView();else location.hash=h}
-  else if(D.min){long=D.min==='60';try{localStorage.setItem('mins',D.min)}catch{}learn(cur)}
-  else if(b.id==='mark'){put('lesson-'+(cur+1),{done:done(cur)?'':today()});sync()}
+  if(b.id==='mark'){put('lesson-'+(cur+1),{done:done(cur)?'':today()});sync()}
+  else if('copy' in D){const p=b.nextElementSibling;navigator.clipboard?.writeText(p.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>{b.textContent='Copy'},2000)}).catch(()=>{getSelection().selectAllChildren(p);b.textContent='Selected, now copy'})}
   else if(D.opt){const f=b.closest('fieldset'),q=L[cur].q[+f.dataset.quiz],ok=+D.opt===q[2];$$('.opt',f).forEach((x,i)=>x.className='opt'+(i===q[2]?' y':x===b?' n':''));$('p',f).textContent=(ok?'Right. ':'Not quite. ')+q[3]}
   else if(D.time){clearInterval(tick);$$('.timer').forEach(x=>x.textContent='');const out=b.nextElementSibling,end=Date.now()+60000;const show=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));out.textContent=s?s:'Time';if(!s)clearInterval(tick)};show();tick=setInterval(show,250)}
   else if(D.mic&&mic){if(mic.active())mic.stop().catch(()=>{});else{target=$('#'+D.mic);mic.start().catch(x=>{if(x?.code!=='dismissed')status('Voice did not start. You can type instead.')})}}
@@ -216,10 +335,11 @@ document.addEventListener('click',e=>{
   else if(D.rm){if(b.dataset.sure)drop(D.rm);else{b.dataset.sure=1;b.textContent='Tap again to remove';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Remove'}},4000)}}
 });
 document.addEventListener('change',e=>{const D=e.target.dataset;if(D.doc)put(D.doc,{[D.f]:e.target.value})});
+const V={learn,library,practice,stories,jobs};
 function route(){
-  const h=location.hash.slice(1),m=/^day-(\d+)$/.exec(h),v=m||!['practice','stories','jobs'].includes(h)?'learn':h;clearInterval(tick);
-  $$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(v==='learn'){learn(m?Math.min(19,Math.max(0,m[1]-1)):next());m?$('#lesson').scrollIntoView():scrollTo(0,0)}else{({practice,stories,jobs})[v]();scrollTo(0,0)}
+  const h=location.hash.slice(1),m=/^day-([1-9]|1\d|20)(-deeper|-practice)?$/.exec(h),v=m||!V[h]?'learn':h;clearInterval(tick);
+  $$('nav.top a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  m?lesson(m[1]-1,m[2]||''):V[v]();scrollTo(0,0);
 }
 addEventListener('hashchange',route);
 route();connect();extras();
